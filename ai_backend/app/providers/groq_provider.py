@@ -9,7 +9,7 @@ class GroqProvider(AIProvider):
 
     name = "groq"
 
-    def __init__(self, api_key: str, model: str = "llama-3.3-70b-versatile", timeout: float = 30.0):
+    def __init__(self, api_key: str, model: str = "qwen/qwen3.8-27b", timeout: float = 30.0):
         self.api_key = api_key
         self.model = model
         self.timeout = timeout
