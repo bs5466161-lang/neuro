@@ -75,6 +75,28 @@ class NativeBridge {
         final ok = await launchUrl(uri);
         return {'success': ok, 'message': ok ? 'Opened dialer.' : 'Could not open dialer.'};
 
+      case 'send_message':
+        final recipient = (args['recipient'] as String?) ?? '';
+        final message = (args['message'] as String?) ?? '';
+        final channel = ((args['channel'] as String?) ?? 'whatsapp').toLowerCase();
+        final digits = recipient.replaceAll(RegExp(r'[^0-9+]'), '');
+        final Uri uri;
+        if (channel == 'whatsapp') {
+          final encoded = Uri.encodeComponent(message);
+          uri = Uri.parse(digits.isNotEmpty
+              ? 'https://wa.me/$digits?text=$encoded'
+              : 'https://wa.me/?text=$encoded');
+        } else {
+          uri = Uri(scheme: 'sms', path: digits, queryParameters: {'body': message});
+        }
+        final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+        return {
+          'success': ok,
+          'message': ok
+              ? 'Opened $channel composer with your message.'
+              : 'Could not open $channel.',
+        };
+
       default:
         return {'success': false, 'message': 'Tool $toolName is not yet mapped in Dart.'};
     }
