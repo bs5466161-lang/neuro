@@ -28,7 +28,10 @@ class GeminiProvider(AIProvider):
             return ProviderResponse(text="", provider=self.name, model=self.model, error="GEMINI_API_KEY is not set")
 
         prompt_parts = [f"{m['role']}: {m['content']}" for m in messages]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
+        if self.api_key.startswith("AQ."):
+            url = f"https://aiplatform.googleapis.com/v1/publishers/google/models/{self.model}:generateContent?key={self.api_key}"
+        else:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
         payload = {
             "contents": [{"parts": [{"text": "\n".join(prompt_parts)}]}],
             "generationConfig": {"temperature": temperature},
