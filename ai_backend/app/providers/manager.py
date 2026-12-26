@@ -2,20 +2,14 @@ from typing import Any, Dict, List, Optional
 from app.core.config import Settings
 from app.providers.base import AIProvider, ProviderResponse
 from app.providers.gemini_provider import GeminiProvider
-from app.providers.qwen_local import QwenLocalProvider
 
 
 class AIProviderManager:
-    """Manages local Qwen brain and optional cloud fallbacks."""
+    """Manages the Gemini AI brain."""
 
     def __init__(self, settings: Settings):
         self.settings = settings
         self.providers: Dict[str, AIProvider] = {
-            "qwen_local": QwenLocalProvider(
-                base_url=settings.qwen_base_url,
-                model=settings.qwen_model,
-                api_key=settings.qwen_api_key,
-            ),
             "gemini": GeminiProvider(
                 api_key=settings.gemini_api_key,
                 model=settings.gemini_model,
@@ -37,6 +31,5 @@ class AIProviderManager:
         tools: Optional[List[Dict[str, Any]]] = None,
         provider_override: Optional[str] = None,
     ) -> ProviderResponse:
-        target = provider_override or self.settings.primary_provider
-        provider = self.providers.get(target) or self.providers["qwen_local"]
+        provider = self.providers["gemini"]
         return await provider.generate(messages=messages, tools=tools)
