@@ -64,10 +64,7 @@ async def assistant_chat(req: ChatRequest):
             "error": response.error,
             "provider": response.provider,
             "model": response.model,
-            "reply": (
-                "Local Qwen AI is currently unreachable. "
-                "Please start Ollama/Qwen (`ollama run qwen2.5:7b`) or configure a fallback provider."
-            ),
+            "reply": f"AI provider error ({response.provider}): {response.error}",
         }
 
     audit_entry = None
