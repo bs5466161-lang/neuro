@@ -8,7 +8,9 @@ class Settings(BaseSettings):
     host: str = "0.0.0.0"
     port: int = 8000
 
-    primary_provider: str = "gemini"
+    primary_provider: str = "groq"
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
     qwen_base_url: str = "http://localhost:11434/v1"
     qwen_model: str = "qwen2.5:7b"
     qwen_api_key: str = "ollama"
