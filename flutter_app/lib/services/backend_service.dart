@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class BackendService {
-  BackendService({this.baseUrl = 'https://predicted-camping-horses-softball.trycloudflare.com'});
+  BackendService({this.baseUrl = 'https://neuro-1-1vyk.onrender.com'});
 
   final String baseUrl;
 

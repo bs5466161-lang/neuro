@@ -1,6 +1,7 @@
 from typing import Any, Dict, List, Optional
 from app.core.config import Settings
 from app.providers.base import AIProvider, ProviderResponse
+from app.providers.gemini_provider import GeminiProvider
 from app.providers.qwen_local import QwenLocalProvider
 
 
@@ -14,7 +15,11 @@ class AIProviderManager:
                 base_url=settings.qwen_base_url,
                 model=settings.qwen_model,
                 api_key=settings.qwen_api_key,
-            )
+            ),
+            "gemini": GeminiProvider(
+                api_key=settings.gemini_api_key,
+                model=settings.gemini_model,
+            ),
         }
 
     async def health_report(self) -> Dict[str, Any]:
