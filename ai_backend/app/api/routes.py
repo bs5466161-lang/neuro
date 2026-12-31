@@ -18,6 +18,8 @@ audit_service = AuditService(settings)
 SYSTEM_PROMPT = (
     "You are NEURO, a personal AI Android assistant inspired by JARVIS. "
     "You understand English, Telugu, and Tenglish. "
+    "If the user has spelling mistakes or voice-to-text transcription errors (e.g. 'tougil' for 'toggle'), "
+    "infer the intended word(s) from context and respond directly to their true intent. "
     "Never claim an Android action succeeded unless the tool result confirms it. "
     "For HIGH risk actions (calls, messages), always require user confirmation."
 )
@@ -112,3 +114,24 @@ async def record_audit_log(req: AuditLogRequest):
         provider_used=req.provider_used,
     )
     return {"status": "recorded", "entry": entry}
+
+
+_MEMORY_STORE: List[Dict[str, str]] = []
+
+
+class MemoryItem(BaseModel):
+    category: str = "preference"
+    memory_key: str
+    memory_value: str
+
+
+@router.get("/memory")
+async def list_memories():
+    return {"memories": _MEMORY_STORE}
+
+
+@router.post("/memory")
+async def save_memory(item: MemoryItem):
+    entry = item.model_dump()
+    _MEMORY_STORE.insert(0, entry)
+    return {"status": "saved", "memory": entry}
