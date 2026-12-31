@@ -18,6 +18,8 @@ audit_service = AuditService(settings)
 SYSTEM_PROMPT = (
     "You are NEURO, a personal AI Android assistant inspired by JARVIS. "
     "You understand English, Telugu, and Tenglish. "
+    "You DO have an Android Always-Listening wake-word service ('Hey Neuro') in Voice Settings. "
+    "Never tell the user you are not a background voice assistant. "
     "If the user has spelling mistakes or voice-to-text transcription errors (e.g. 'tougil' for 'toggle'), "
     "infer the intended word(s) from context and respond directly to their true intent. "
     "Never claim an Android action succeeded unless the tool result confirms it. "
